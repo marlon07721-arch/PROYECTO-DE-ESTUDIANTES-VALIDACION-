@@ -1,0 +1,150 @@
+
+import json
+
+#  paso 1 Nombre del archivo
+archivo = "estudiantes.json"
+
+
+# paso 2 cargar los datos del estado 
+
+def cargar_datos():
+
+    try:
+        with open(archivo, "r") as datos:
+            estudiantes = json.load(datos)
+
+    except FileNotFoundError:
+        estudiantes = {}
+
+    except json.JSONDecodeError:
+        estudiantes = {}
+
+    return estudiantes
+
+# paso 3 datos para guardar los datos
+
+def guardar_datos(estudiantes):
+
+    with open(archivo, "w") as datos:
+        json.dump(estudiantes, datos, indent=4)
+
+#  paso 4 registrar un estudiante 
+
+def registrar_estudiante():
+
+    estudiantes = cargar_datos()
+
+    nombre = input("\nIngrese el nombre del estudiante: ")
+
+    notas = []
+
+    for i in range(3):
+
+        while True:
+
+            try:
+
+                nota = float(input("Ingrese la nota " + str(i + 1) + ": "))
+
+                if nota >= 0 and nota <= 100:
+
+                    notas.append(nota)
+                    break
+
+                else:
+
+                    print("La nota debe estar entre 0 y 100.")
+
+            except ValueError:
+
+                print("Debe ingresar un número válido.")
+
+    estudiantes[nombre] = notas
+
+    guardar_datos(estudiantes)
+
+    print("\nEstudiante registrado correctamente.\n")
+
+# paso 5 para consultar el promedio
+
+def consultar_promedio():
+
+    estudiantes = cargar_datos()
+
+    nombre = input("\nIngrese el nombre del estudiante: ")
+
+    if nombre in estudiantes:
+
+        notas = estudiantes[nombre]
+
+        promedio = sum(notas) / len(notas)
+
+        print("\nNombre:", nombre)
+        print("Notas:", notas)
+        print("Promedio:", round(promedio, 2))
+
+    else:
+
+        print("\nEl estudiante no se encuentra registrado.")
+
+#  paso 6 para mostrar estudiantes
+# -------------------------------------
+def mostrar_estudiantes():
+
+    estudiantes = cargar_datos()
+
+    if len(estudiantes) == 0:
+
+        print("\nNo hay estudiantes registrados.")
+
+    else:
+
+        print("\n========== LISTA DE ESTUDIANTES ==========\n")
+
+        for nombre in estudiantes:
+
+            notas = estudiantes[nombre]
+
+            promedio = sum(notas) / len(notas)
+
+            print("Nombre:", nombre)
+            print("Notas:", notas)
+            print("Promedio:", round(promedio, 2))
+
+
+# Menú principal
+while True:
+
+    print("1. Registrar estudiante")
+    print("2. Consultar promedio")
+    print("3. Mostrar todos los estudiantes")
+    print("4. Salir")
+
+    try:
+
+        opcion = int(input("\nSeleccione una opción: "))
+
+        if opcion == 1:
+
+            registrar_estudiante()
+
+        elif opcion == 2:
+
+            consultar_promedio()
+
+        elif opcion == 3:
+
+            mostrar_estudiantes()
+
+        elif opcion == 4:
+
+            print("\ngracias por utilizar el programa.")
+            break
+
+        else:
+
+            print("\nOpción no válida.")
+
+    except ValueError:
+
+        print("\ndebe ingresar un número del menú.")
